@@ -1,3 +1,4 @@
+```mermaid
 stateDiagram-v2
     [*] --> Enviado
     Enviado --> Extraindo_Texto
@@ -14,3 +15,4 @@ stateDiagram-v2
     Gerando_embeddings --> Falha
     Disponível --> [*]
     Falha --> [*]
+```
