@@ -91,6 +91,8 @@ class Documento:
     def falhar(self, motivo: str) -> None:
         if self.situacao not in EM_PROCESSAMENTO:
             raise TransicaoInvalidaError(f"só documento em processamento falha (está em {self.situacao.value})")
+        # O Curador sempre precisa ver um motivo, mesmo se o erro veio sem mensagem.
+        motivo = (motivo or "").strip() or "falha sem motivo informado"
         self.situacao = Situacao.FALHA
         self.tentativas[-1].resultado = "falha"
         self.tentativas[-1].motivo_falha = motivo
