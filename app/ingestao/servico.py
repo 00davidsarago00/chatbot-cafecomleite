@@ -75,9 +75,22 @@ class ServicoIngestao:
         finally:
             self.repositorio.atualizar(documento)
 
-    # AULA 7 — não mexa hoje. Reprocessar (RF16) e remover (RF17).
+    # TODO 9 — reprocessar (RF16): volta o documento para ENVIADO e processa de novo,
+    # reaproveitando o mesmo processar() do enviar.
     def reprocessar(self, id: int) -> Documento:
-        raise NotImplementedError("aula 7")
+        documento = self._buscar(id)
+        documento.reenviar()
+        self.processar(documento)
+        return documento
 
+    # TODO 11 — remover (RF17): só documento DISPONIVEL ou em FALHA (regra 5).
+    # O banco apaga as tentativas e os trechos junto (composição); o arquivo original também sai.
     def remover(self, id: int) -> None:
-        raise NotImplementedError("aula 7")
+        documento = self._buscar(id)
+        if documento.situacao not in (Situacao.DISPONIVEL, Situacao.FALHA):
+            raise TransicaoInvalidaError(
+                f"só documento disponível ou em falha pode ser removido (está em {documento.situacao.value})"
+            )
+        self.repositorio.remover(id)
+        if documento.caminho:
+            Path(documento.caminho).unlink(missing_ok=True)
