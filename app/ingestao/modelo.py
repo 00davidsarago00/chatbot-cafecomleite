@@ -97,9 +97,22 @@ class Documento:
         self.tentativas[-1].resultado = "falha"
         self.tentativas[-1].motivo_falha = motivo
 
-    # AULA 7 — não mexa hoje. A guarda [tentativas < 3] e a seta reprocessar.
+    # TODO 7 — pode_reprocessar: a guarda [tentativas com falha < 3] do diagrama.
+    # Regras 1 e 3 do RF16: só documento em FALHA, e com menos de LIMITE_DE_TENTATIVAS falhas.
     def pode_reprocessar(self) -> bool:
-        raise NotImplementedError("aula 7")
+        if self.situacao != Situacao.FALHA:
+            return False
+        falhas = sum(1 for tentativa in self.tentativas if tentativa.resultado == "falha")
+        return falhas < LIMITE_DE_TENTATIVAS
 
+    # TODO 8 — reenviar: a seta reprocessar, de FALHA para ENVIADO.
+    # Regras 2 e 4 do RF16: limpa os trechos e mantém as tentativas antigas com o motivo;
+    # a tentativa nova é criada depois pelo iniciar().
     def reenviar(self) -> None:
-        raise NotImplementedError("aula 7")
+        if not self.pode_reprocessar():
+            raise TransicaoInvalidaError(
+                f"só documento em falha com menos de {LIMITE_DE_TENTATIVAS} tentativas reprocessa "
+                f"(está em {self.situacao.value}, {len(self.tentativas)} tentativas)"
+            )
+        self.situacao = Situacao.ENVIADO
+        self.trechos = []
