@@ -13,12 +13,17 @@ Estas regras valem para toda aula. O slide da aula manda mais do que qualquer h�
 3. Se a atividade for em grupo e houver mais de uma forma de dividir, avise antes de desenvolver.
 4. Ao terminar, volte à lista e confira item por item. Só diga que acabou se todos estiverem cumpridos.
 
-## O fluxo de toda aula
+## O que se repete e o que muda em cada aula
 
-1. Prática 1: git switch main, git pull, criar a branch da aula (aulaN-tema), copiar o zip do Classroom, commit "zip da aula N", abrir a PR para a main. O CI fica vermelho de propósito. Não fazer merge nesse momento. Validar a ingestão dos PDFs e abrir uma issue do tipo Bug para cada inconformidade.
-2. Prática 2: escrever o diagrama em docs/modelo e criar as User Stories como issues do tipo User Story, ligadas como sub-issues do épico, atribuídas a pessoas diferentes do grupo e colocadas em Todo. Título no formato "Verbo + objeto [RF__]".
-3. Prática 3: cada pessoa move o seu card para In Progress, roda o teste do card e vê falhar, implementa os TODOs com o prompt do slide e faz commit na branch da aula. A PR da aula leva os Closes, o CI precisa estar verde e outra pessoa aprova e faz o merge. Depois do merge os cards vão para Done.
-4. Prática 4: subir o app com py -m uvicorn app.main:app --reload, testar no navegador, rodar py -m scripts.validar (precisa dar tudo OK) e postar os prints na PR.
+O fluxo muda de aula para aula, então não presuma. Cada slide tem as suas práticas e o seu "Pronto quando". Conferido nos slides das aulas 6, 7 e 8:
+
+- Aula 6: o zip foi direto na main. A branch aula6-ingestao veio na prática 2 (diagrama de estados). Na prática 3 saíram as User Stories como sub-issues do épico Ingestão e o PR com "Closes #N". Na prática 4, PR revisado por um colega e mesclado, com as stories em Feito.
+- Aula 7: branch nova no começo (aula7-reprocessar-remover), zip commitado nela e PR aberto cedo. O CI fica vermelho de propósito até o fim, o merge só na prática 4 com todos os testes verdes (38 de 38), e o resultado dos testes é copiado para o PR. As stories ficam no topo do Backlog com o responsável em Assignees, e vão para Em andamento na prática 4. A prática 3 configura o CI.
+- Aula 8: branch aula8-pergunta-busca com o zip, PR aberto cedo, bugs da ingestão, diagrama de sequência, 4 stories, TODOs 13 a 20 com os prompts do slide, e na prática 4 a validação com scripts.validar e os dois prints.
+
+O que se repete em todas: branch da aula, zip do Classroom commitado, PR com "Closes #N", CI como porteiro da main, revisão por outra pessoa e cards no quadro. Em revisão de colega, pergunte ao autor o que não entendeu antes de aprovar.
+
+Os nomes das colunas do quadro podem aparecer em português ou inglês conforme a aula (Todo/A fazer, In Progress/Em andamento, Done/Feito).
 
 ## Regras do professor
 
@@ -37,7 +42,7 @@ Estas regras valem para toda aula. O slide da aula manda mais do que qualquer h�
 - Antes de abrir PR, confira com git fetch se a main andou, para evitar conflito e commit solto em branch que já foi mergeada.
 - Uma PR por entrega, com título claro e, no corpo, a lista do que mudou e os Closes das issues.
 - Nunca guarde senha, e-mail, telefone ou documento pessoal em arquivo, issue ou PR.
-- Cards do Project seguem Backlog, Todo, In Progress, Done. Bugs ficam em Todo até alguém pegar.
+- Cards do Project seguem Backlog, Todo, In Progress e Done. Bugs ficam em Todo até alguém pegar.
 
 ## Evidências em toda PR
 
