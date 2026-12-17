@@ -41,11 +41,11 @@ class BuscaPalavraChave:
     # empate: na ordem em que vieram da fonte. Nenhum em comum: lista vazia.
     def buscar(self, pergunta: str, k: int = 3) -> list[TrechoEncontrado]:
         da_pergunta = palavras(pergunta)
-        com_pontos = []
+        pontuados = []
         for trecho in self.fonte.trechos_disponiveis():
             em_comum = len(da_pergunta & palavras(trecho.texto))
             if em_comum > 0:
-                com_pontos.append((em_comum, trecho))
-        # sorted é estável: no empate, fica a ordem em que vieram da fonte
-        com_pontos.sort(key=lambda par: -par[0])
-        return [trecho for _, trecho in com_pontos[:k]]
+                pontuados.append((em_comum, trecho))
+        # sorted é estável: empate mantém a ordem em que vieram da fonte
+        pontuados.sort(key=lambda par: -par[0])
+        return [trecho for _, trecho in pontuados[:k]]

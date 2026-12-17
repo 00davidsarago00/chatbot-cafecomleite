@@ -89,13 +89,13 @@ async function iniciar() {
 async function enviar(texto) {
   mostrar("usuario", texto);
   try {
-    const r = await fetch("/sessoes/" + sessaoId + "/perguntas", {
+    const r = await fetch(`/sessoes/${sessaoId}/perguntas`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ texto: texto }),
     });
     if (r.status !== 201) {
-      mostrar("chatbot", "Não consegui responder agora. Tente de novo.");
+      mostrar("chatbot", "Não consegui responder essa pergunta. Tente de novo.");
       return;
     }
     const dados = await r.json();

@@ -13,12 +13,12 @@ LIMITE_RESUMO = 80
 def citar(trechos: list[TrechoEncontrado]) -> list[Citacao]:
     citacoes = []
     vistos = set()
-    for trecho in trechos:
-        chave = (trecho.documento_id, trecho.ordem)
+    for t in trechos:
+        chave = (t.documento_id, t.ordem)
         if chave in vistos:
             continue
         vistos.add(chave)
-        citacoes.append(Citacao(trecho.documento_id, trecho.titulo, trecho.ordem, trecho.texto))
+        citacoes.append(Citacao(t.documento_id, t.titulo, t.ordem, t.texto))
     return citacoes
 
 
@@ -27,13 +27,11 @@ def citar(trechos: list[TrechoEncontrado]) -> list[Citacao]:
 # O começo do texto tem no máximo LIMITE_RESUMO caracteres e não corta palavra;
 # se o texto foi cortado, termina com "…". Texto curto aparece inteiro, sem "…".
 def formatar(citacao: Citacao) -> str:
-    texto = citacao.texto
-    if len(texto) <= LIMITE_RESUMO:
-        resumo = texto
-    else:
+    texto = " ".join(citacao.texto.split())
+    if len(texto) > LIMITE_RESUMO:
         corte = texto[:LIMITE_RESUMO]
-        # se o corte caiu no meio de uma palavra, volta até o último espaço
-        if not texto[LIMITE_RESUMO].isspace() and " " in corte:
-            corte = corte.rsplit(" ", 1)[0]
-        resumo = corte.rstrip() + "…"
-    return f'{citacao.titulo}, trecho {citacao.ordem}: "{resumo}"'
+        if texto[LIMITE_RESUMO] != " " and " " in corte:
+            corte = corte.rsplit(" ", 1)[0]  # não deixa meia palavra no fim
+        texto = corte.rstrip() + "…"
+    return f'{citacao.titulo}, trecho {citacao.ordem}: "{texto}"'
+
